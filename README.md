@@ -34,7 +34,7 @@ ReviewSense uses the [Stanford Large Movie Review Dataset](https://ai.stanford.e
 
 ## Try the app
 
-**This source release excludes the trained binary and the IMDb reviews.** The quick demo uses a tiny synthetic model to exercise the interface. Its predictions do not represent the results above. For a full local fit, follow the next section.
+The app downloads the [frozen V1 model](https://github.com/Harshit-2118/ReviewSense-IMDB/releases/tag/v1.0.0) on first launch (60 MiB) and checks its SHA-256 before loading it. No IMDb dataset download is needed for inference.
 
 Run these commands in PowerShell with Git and Python 3.11 installed.
 
@@ -43,11 +43,8 @@ git clone https://github.com/Harshit-2118/ReviewSense-IMDB.git
 cd ReviewSense-IMDB
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python scripts/run_pipeline.py --smoke
-$demo = Get-ChildItem ./models/smoke -Directory | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-$env:REVIEWSENSE_MODEL_DIR = $demo.FullName
-python -m streamlit run src/app.py
+python -m pip install -r cloud/requirements.txt
+python -m streamlit run cloud/streamlit_app.py
 ```
 
 Try changing the final sentence of this example and compare the explanations.
@@ -56,7 +53,7 @@ Try changing the final sentence of this example and compare the explanations.
 
 ## Train on IMDb locally
 
-Use a separate directory so the published metadata and comparison report remain intact. Start in the cloned repository with the virtual environment active. The download includes both official splits. The commands below build the cache from training reviews only.
+Install the full dependencies with `python -m pip install -r requirements.txt`. Use a separate directory so the published metadata and comparison report remain intact. Start in the cloned repository with the virtual environment active. The download includes both official splits. The commands below build the cache from training reviews only.
 
 ```powershell
 git archive --format=zip -o ../reviewsense-fit.zip v1.0.0 src scripts .streamlit
