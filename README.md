@@ -2,11 +2,11 @@
 
 [![Try the live demo on Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://reviewsense-imdb.streamlit.app/) **[Try ReviewSense live](https://reviewsense-imdb.streamlit.app/)**
 
-Pick an example or paste an English movie review, then select **Read the sentiment**. Choose **Explain this review** to see which words influenced the prediction. If the app is asleep, wake it and allow a moment for the model to load.
+A calibrated linear SVM classified **22,638 of 25,000 IMDb test reviews correctly (90.55%)**. Removing the 123 test reviews that matched cleaned training text left accuracy at **90.51%**.
 
-**90.55% accuracy on 25,000 held-out movie reviews** with a calibrated linear SVM, TF-IDF features and a CPU-only Streamlit app.
+Try a mixed review such as “The plot made no sense. I loved every minute.” Select **Read the sentiment**, then **Explain this review**. Change the last sentence and compare which words LIME highlights. The app runs on CPU and predicts positive or negative sentiment.
 
-ReviewSense predicts whether an English-language movie review is positive or negative. The app shows the predicted probability and uses LIME to highlight words that influenced the prediction. The monochrome interface uses falling autumn leaves for positive reviews and snowflakes for negative reviews.
+If the hosted app is asleep, allow time for it to wake and load the model. The [local timing report](reports/app_performance.json) separates model loading, prediction and explanation time.
 
 [Run locally](#try-the-app) · [Compare models](reports/model_comparison.md) · [Inspect the evaluation](reports/evaluation_report.md) · [Explore errors](reports/error_analysis.md)
 
@@ -16,11 +16,11 @@ ReviewSense predicts whether an English-language movie review is positive or neg
 |---:|---:|---:|---:|---:|---:|
 | 90.55% | 91.04% | 89.95% | 90.49% | 90.55% | 0.9670 |
 
-The classifier got **22,638 of 25,000** test reviews right. A useful clue to its limits comes from the original IMDb ratings. Accuracy was 95.8% for one-star reviews and 79.9% for seven-star reviews, the lowest rating in the positive class.
+**Where does it struggle?** Accuracy fell from 95.8% for one-star reviews to 79.9% for seven-star reviews, the lowest rating in the positive class. [See the errors by rating](reports/error_analysis.md).
 
 ![Confusion matrix for the held-out IMDb reviews](reports/figures/2da4a8ee42144dc8b3648ed48f864cb8/confusion_matrix.png)
 
-The published metrics include all 123 test reviews with exact cleaned-text matches in the training set. Excluding those matches gives 90.51% accuracy. See the [overlap analysis](reports/error_analysis.md) for details.
+The table uses the full official test split. The overlap check only removes exact matches after cleaning. It cannot rule out closely paraphrased reviews.
 
 ## How the model was selected
 
