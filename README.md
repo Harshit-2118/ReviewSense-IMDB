@@ -1,10 +1,14 @@
 # ReviewSense · IMDb sentiment analysis
 
+[![Try the live demo on Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://reviewsense-imdb.streamlit.app/) **[Try ReviewSense live](https://reviewsense-imdb.streamlit.app/)**
+
+Pick an example or paste an English movie review, then select **Read the sentiment**. Choose **Explain this review** to see which words influenced the prediction. If the app is asleep, wake it and allow a moment for the model to load.
+
 **90.55% accuracy on 25,000 held-out movie reviews** with a calibrated linear SVM, TF-IDF features and a CPU-only Streamlit app.
 
 ReviewSense predicts whether an English-language movie review is positive or negative. The app shows the predicted probability and uses LIME to highlight words that influenced the prediction. The monochrome interface uses falling autumn leaves for positive reviews and snowflakes for negative reviews.
 
-[Try the app](#try-the-app) · [Compare models](reports/model_comparison.md) · [Inspect the evaluation](reports/evaluation_report.md) · [Explore errors](reports/error_analysis.md)
+[Run locally](#try-the-app) · [Compare models](reports/model_comparison.md) · [Inspect the evaluation](reports/evaluation_report.md) · [Explore errors](reports/error_analysis.md)
 
 ## Results
 
