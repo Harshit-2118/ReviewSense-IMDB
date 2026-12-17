@@ -1,0 +1,161 @@
+{
+  "model_name": "linearsvc",
+  "pipeline_steps": [
+    "cleaner",
+    "tfidf",
+    "classifier"
+  ],
+  "explanation_strategy": "lime_calibrated",
+  "params": {
+    "tfidf": {
+      "max_features": null,
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "sublinear_tf": true,
+      "lowercase": false
+    },
+    "clf": {
+      "C": 2,
+      "random_state": 42
+    }
+  },
+  "cv_comparison": [
+    {
+      "family": "MultinomialNB",
+      "best_index": 1,
+      "best_params": {
+        "classifier__alpha": 0.1,
+        "tfidf__max_features": null,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "mean_cv_accuracy": 0.8911199999999999,
+      "mean_cv_precision_positive": 0.8956408059187346,
+      "mean_cv_recall_positive": 0.88544,
+      "mean_cv_f1_positive": 0.8905017497015937,
+      "mean_cv_precision_macro": 0.8911869220403549,
+      "mean_cv_recall_macro": 0.8911199999999999,
+      "mean_cv_f1_macro": 0.8911154207916206,
+      "mean_cv_roc_auc": 0.956991296
+    },
+    {
+      "family": "LogisticRegression",
+      "best_index": 9,
+      "best_params": {
+        "classifier__C": 10,
+        "tfidf__max_features": null,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "mean_cv_accuracy": 0.90596,
+      "mean_cv_precision_positive": 0.8987644574808791,
+      "mean_cv_recall_positive": 0.91504,
+      "mean_cv_f1_positive": 0.9068121665209887,
+      "mean_cv_precision_macro": 0.906124990524218,
+      "mean_cv_recall_macro": 0.90596,
+      "mean_cv_f1_macro": 0.9059503130186579,
+      "mean_cv_roc_auc": 0.9673245119999999
+    },
+    {
+      "family": "LinearSVC",
+      "best_index": 13,
+      "best_params": {
+        "classifier__C": 2,
+        "tfidf__max_features": null,
+        "tfidf__min_df": 2,
+        "tfidf__ngram_range": [
+          1,
+          2
+        ],
+        "tfidf__sublinear_tf": true
+      },
+      "mean_cv_accuracy": 0.9087200000000001,
+      "mean_cv_precision_positive": 0.9022273994307364,
+      "mean_cv_recall_positive": 0.9168799999999999,
+      "mean_cv_f1_positive": 0.9094690910539273,
+      "mean_cv_precision_macro": 0.9088753058107688,
+      "mean_cv_recall_macro": 0.9087200000000001,
+      "mean_cv_f1_macro": 0.9087111315057997,
+      "mean_cv_roc_auc": 0.9684936000000001
+    }
+  ],
+  "champion": {
+    "family": "LinearSVC",
+    "best_params": {
+      "classifier__C": 2,
+      "tfidf__max_features": null,
+      "tfidf__min_df": 2,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ],
+      "tfidf__sublinear_tf": true
+    },
+    "selection_metric": "f1_positive",
+    "selection_rule": "mean CV f1_positive descending → mean CV roc_auc descending → pre-declared simplicity order MultinomialNB < LogisticRegression < LinearSVC → family name"
+  },
+  "scoring_convention": {
+    "positive_label": "positive",
+    "selection_estimator": {
+      "classes": [
+        "negative",
+        "positive"
+      ],
+      "positive_class_index": 1,
+      "score_method": "decision_function",
+      "score_count": 32
+    },
+    "final_champion_estimator": {
+      "classes": [
+        "negative",
+        "positive"
+      ],
+      "positive_class_index": 1,
+      "score_method": "predict_proba",
+      "score_count": 32
+    },
+    "helper": "src.evaluate.positive_class_scores",
+    "verified": true,
+    "verification_sample_size": 32
+  },
+  "calibration": {
+    "method": "sigmoid",
+    "cv_n_splits": 5,
+    "cv_shuffle": true,
+    "cv_random_state": 42,
+    "ensemble": true,
+    "wrapped_pipeline_steps": [
+      "cleaner",
+      "tfidf",
+      "classifier"
+    ],
+    "fitted_calibration_pairs": 5,
+    "full_data_refit": false
+  },
+  "random_state": 42,
+  "package_versions": {
+    "scikit-learn": "1.5.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "joblib": "1.4.2"
+  },
+  "data_fingerprint": {
+    "train_rows": 25000,
+    "test_rows_expected": 25000
+  },
+  "artifact_sha256": "83abc9aa00cdac448b48728a4f29355bc788974dbd28308386982f68eca712f5",
+  "frozen": true,
+  "frozen_at": "2026-12-01T17:28:26Z",
+  "created_at": "2026-12-01T12:27:20.931008Z"
+}

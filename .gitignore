@@ -1,0 +1,42 @@
+# ==========================================
+# Python and virtual environments
+# ==========================================
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==========================================
+# Dataset and generated data
+# ==========================================
+data/raw/
+data/interim/
+data/processed/
+
+# ==========================================
+# Model binaries and experiments
+# ==========================================
+*.joblib
+models/smoke/
+models/repro_run/
+models/release/
+
+# ==========================================
+# Evaluation coordination locks
+# ==========================================
+reports/.evaluation.lock
+reports/.evaluation.recovery.lock
+reports/rehearsals/
+
+# ==========================================
+# Operating system files
+# ==========================================
+.DS_Store
+Thumbs.db

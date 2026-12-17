@@ -1,0 +1,60 @@
+# ReviewSense — pinned dependencies
+# Target: Python 3.11 on Windows 10/11, CPU-only, local execution.
+#
+# Verification status (2026-11-16) — what was actually checked:
+#   - Every pin below — including the explicitly pinned ipykernel
+#     (added in the v0.3 revision; previously a transitive dependency
+#     of jupyterlab) — plus the full transitive dependency tree
+#     (129 distributions: 128 wheels + the lime source distribution)
+#     was resolved by pip against PyPI targeting CPython 3.11 /
+#     win_amd64. All versions exist and are mutually compatible at
+#     the metadata level for that platform.
+#   - lime==0.2.0.1 has no wheel; it was verified separately as a
+#     pure-Python source distribution (Requires-Python >= 3.5, no
+#     formal Requires-Dist declarations; its runtime imports —
+#     numpy, scipy, scikit-learn, matplotlib — are covered above).
+#   - NOT yet performed: an actual installation. The authoritative
+#     check happens in Phase 0 on the target machine: pip install,
+#     pip check, and a recorded pip freeze (PRD decision C-21).
+#
+# Version policy: this is a deliberately coherent snapshot, chosen
+# for stability. NumPy is held at 1.26.x on purpose — the minimally
+# maintained lime package (0.2.0.1, 2019) predates NumPy 2.x, and
+# staying below 2.0 avoids that class of breakage. Upgrades are
+# deliberate, re-verified, and re-pinned — never casual.
+
+# --- Core data handling ---
+pandas==2.2.3
+numpy==1.26.4
+
+# --- Machine learning (models, pipelines, metrics, CV) ---
+scikit-learn==1.5.2
+joblib==1.4.2
+nltk==3.9.1
+
+# --- Visualization ---
+matplotlib==3.9.2
+
+# --- Deployment (Streamlit application) ---
+streamlit==1.39.0
+
+# --- Explainability (Phase 7 component; coefficient / log-probability
+#     explanations need no extra package) ---
+lime==0.2.0.1
+
+# --- Notebooks for academic demonstration ---
+# ipykernel is pinned explicitly (v0.3): it is the execution engine
+# for every notebook deliverable. jupyterlab already pulls it in
+# transitively; the explicit pin keeps the kernel version part of
+# the reproducible snapshot instead of an accident of resolution
+# order. Other transitive notebook dependencies remain managed by
+# the top-level pins above and are captured exactly by the pip
+# freeze recorded in Phase 0 (C-21).
+jupyterlab==4.2.5
+ipykernel==6.29.5
+
+# Keep the installed jsonschema dependency compatible.
+rpds-py==0.25.0
+
+# --- Development and testing ---
+pytest==8.3.3

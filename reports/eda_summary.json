@@ -1,0 +1,1030 @@
+{
+  "dataset_row_count": 25000,
+  "positive_count": 12500,
+  "negative_count": 12500,
+  "class_balance_check": {
+    "positive_count": 12500,
+    "negative_count": 12500,
+    "expected_positive_count": 12500,
+    "expected_negative_count": 12500,
+    "positive_matches_expected": true,
+    "negative_matches_expected": true,
+    "matches_expected_counts": true,
+    "pairwise_balanced": true
+  },
+  "length_summary": {
+    "methodology": "Approved plan §5.2 word counting: word_count_raw is the whitespace-split count of the original raw review; word_count_clean is the [a-z']+ token count of the production-cleaned text. Character counting is str.len(). All statistics are computed from the actual per-review values.",
+    "statistic_conventions": "std is the sample standard deviation (ddof=1); classes with fewer than two reviews report std=null (undefined, never fabricated). Percentiles use linear interpolation (NumPy/pandas default). A class with no reviews is null.",
+    "mean_word_count_raw": 233.7872,
+    "mean_word_count_clean": 232.34372,
+    "mean_char_count_raw": 1325.06964,
+    "mean_char_count_clean": 1300.56256,
+    "by_class": {
+      "negative": {
+        "n": 12500,
+        "word_count_raw": {
+          "mean": 230.868,
+          "median": 174.0,
+          "std": 166.663,
+          "min": 10.0,
+          "p5": 69.0,
+          "p25": 128.0,
+          "p75": 278.0,
+          "p95": 575.0,
+          "max": 1522.0
+        },
+        "word_count_clean": {
+          "mean": 229.284,
+          "median": 173.0,
+          "std": 165.449,
+          "min": 10.0,
+          "p5": 69.0,
+          "p25": 127.0,
+          "p75": 276.0,
+          "p95": 574.05,
+          "max": 1509.0
+        },
+        "char_count_raw": {
+          "mean": 1302.979,
+          "median": 976.5,
+          "std": 957.068,
+          "min": 52.0,
+          "p5": 379.0,
+          "p25": 709.0,
+          "p75": 1568.0,
+          "p95": 3282.0,
+          "max": 8969.0
+        },
+        "char_count_clean": {
+          "mean": 1277.633,
+          "median": 958.0,
+          "std": 937.903,
+          "min": 52.0,
+          "p5": 376.0,
+          "p25": 698.0,
+          "p75": 1534.25,
+          "p95": 3216.05,
+          "max": 8681.0
+        }
+      },
+      "positive": {
+        "n": 12500,
+        "word_count_raw": {
+          "mean": 236.707,
+          "median": 174.0,
+          "std": 180.486,
+          "min": 12.0,
+          "p5": 60.0,
+          "p25": 125.0,
+          "p75": 291.0,
+          "p95": 619.05,
+          "max": 2470.0
+        },
+        "word_count_clean": {
+          "mean": 235.403,
+          "median": 173.0,
+          "std": 179.428,
+          "min": 12.0,
+          "p5": 60.0,
+          "p25": 125.0,
+          "p75": 289.0,
+          "p95": 617.05,
+          "max": 2455.0
+        },
+        "char_count_raw": {
+          "mean": 1347.16,
+          "median": 982.0,
+          "std": 1046.747,
+          "min": 70.0,
+          "p5": 337.0,
+          "p25": 695.0,
+          "p75": 1651.0,
+          "p95": 3564.0,
+          "max": 13704.0
+        },
+        "char_count_clean": {
+          "mean": 1323.492,
+          "median": 967.0,
+          "std": 1028.43,
+          "min": 70.0,
+          "p5": 333.0,
+          "p25": 687.0,
+          "p75": 1622.0,
+          "p95": 3502.3,
+          "max": 13584.0
+        }
+      }
+    }
+  },
+  "cleaning_aggregate": {
+    "total_reviews": 25000,
+    "changed_reviews": 24935,
+    "raw_char_count": 33126741,
+    "cleaned_char_count": 32514064,
+    "chars_removed": 612677,
+    "pct_chars_removed": 1.8495,
+    "raw_token_count": 5844680,
+    "cleaned_token_count": 5808593,
+    "reviews_with_token_count_change": 20950,
+    "mean_chars_removed_per_review": 24.5071,
+    "median_chars_removed_per_review": 12.0,
+    "mean_token_count_delta_per_review": 1.4435,
+    "pct_reviews_with_html_tag": 58.668,
+    "pct_reviews_with_html_entity": 0.02,
+    "markup_char_count": 612111,
+    "markup_share_of_raw_chars": 1.8478
+  },
+  "duplicate_audit": {
+    "total_reviews": 25000,
+    "exact_duplicate_group_count": 93,
+    "exact_duplicated_row_count": 97,
+    "cross_label_exact_group_count": 0,
+    "near_cluster_count": 17,
+    "near_cluster_member_row_count": 34,
+    "cross_label_near_cluster_count": 0,
+    "near_analysis_document_count": 24810,
+    "lsh_candidate_pair_count": 21,
+    "jaccard_verified_pair_count": 17,
+    "short_document_exclusion_count": 0,
+    "configuration": {
+      "shingle_size": 5,
+      "minhash_permutations": 128,
+      "lsh_bands": 16,
+      "lsh_rows_per_band": 8,
+      "jaccard_threshold": 0.8,
+      "hash_seed": 42,
+      "prime_modulus": 2305843009213693951
+    },
+    "row_index_semantics": "zero-based positional row index into the input DataFrame (df.iloc position), not the df.index label; labels[k] is the label of the review at row_indices[k]"
+  },
+  "ngram_top_terms": {
+    "negative_n1_raw": [
+      {
+        "term": "the",
+        "count": 163085
+      },
+      {
+        "term": "a",
+        "count": 79360
+      },
+      {
+        "term": "and",
+        "count": 74372
+      },
+      {
+        "term": "of",
+        "count": 68996
+      },
+      {
+        "term": "to",
+        "count": 68962
+      },
+      {
+        "term": "is",
+        "count": 50068
+      },
+      {
+        "term": "in",
+        "count": 43734
+      },
+      {
+        "term": "this",
+        "count": 40879
+      },
+      {
+        "term": "i",
+        "count": 40829
+      },
+      {
+        "term": "it",
+        "count": 39699
+      },
+      {
+        "term": "that",
+        "count": 35586
+      },
+      {
+        "term": "was",
+        "count": 26276
+      },
+      {
+        "term": "movie",
+        "count": 24699
+      },
+      {
+        "term": "for",
+        "count": 21918
+      },
+      {
+        "term": "but",
+        "count": 21774
+      },
+      {
+        "term": "with",
+        "count": 20872
+      },
+      {
+        "term": "as",
+        "count": 20624
+      },
+      {
+        "term": "film",
+        "count": 18725
+      },
+      {
+        "term": "on",
+        "count": 17183
+      },
+      {
+        "term": "not",
+        "count": 16348
+      }
+    ],
+    "negative_n2_raw": [
+      {
+        "term": "of the",
+        "count": 17859
+      },
+      {
+        "term": "in the",
+        "count": 12255
+      },
+      {
+        "term": "this movie",
+        "count": 8928
+      },
+      {
+        "term": "to be",
+        "count": 6814
+      },
+      {
+        "term": "the movie",
+        "count": 6486
+      },
+      {
+        "term": "and the",
+        "count": 6055
+      },
+      {
+        "term": "the film",
+        "count": 5900
+      },
+      {
+        "term": "to the",
+        "count": 5443
+      },
+      {
+        "term": "this film",
+        "count": 5440
+      },
+      {
+        "term": "is a",
+        "count": 5147
+      },
+      {
+        "term": "it was",
+        "count": 4553
+      },
+      {
+        "term": "on the",
+        "count": 4420
+      },
+      {
+        "term": "in a",
+        "count": 4272
+      },
+      {
+        "term": "this is",
+        "count": 4265
+      },
+      {
+        "term": "it is",
+        "count": 4183
+      },
+      {
+        "term": "for the",
+        "count": 3962
+      },
+      {
+        "term": "of a",
+        "count": 3811
+      },
+      {
+        "term": "with the",
+        "count": 3709
+      },
+      {
+        "term": "one of",
+        "count": 3281
+      },
+      {
+        "term": "in this",
+        "count": 3221
+      }
+    ],
+    "positive_n1_raw": [
+      {
+        "term": "the",
+        "count": 172995
+      },
+      {
+        "term": "and",
+        "count": 89728
+      },
+      {
+        "term": "a",
+        "count": 83710
+      },
+      {
+        "term": "of",
+        "count": 76843
+      },
+      {
+        "term": "to",
+        "count": 66730
+      },
+      {
+        "term": "is",
+        "count": 57232
+      },
+      {
+        "term": "in",
+        "count": 50191
+      },
+      {
+        "term": "it",
+        "count": 39404
+      },
+      {
+        "term": "i",
+        "count": 36315
+      },
+      {
+        "term": "this",
+        "count": 35056
+      },
+      {
+        "term": "that",
+        "count": 34215
+      },
+      {
+        "term": "as",
+        "count": 26306
+      },
+      {
+        "term": "with",
+        "count": 23246
+      },
+      {
+        "term": "for",
+        "count": 22410
+      },
+      {
+        "term": "was",
+        "count": 21907
+      },
+      {
+        "term": "but",
+        "count": 20832
+      },
+      {
+        "term": "film",
+        "count": 20365
+      },
+      {
+        "term": "movie",
+        "count": 18857
+      },
+      {
+        "term": "his",
+        "count": 17223
+      },
+      {
+        "term": "on",
+        "count": 17005
+      }
+    ],
+    "positive_n2_raw": [
+      {
+        "term": "of the",
+        "count": 21299
+      },
+      {
+        "term": "in the",
+        "count": 13055
+      },
+      {
+        "term": "is a",
+        "count": 7980
+      },
+      {
+        "term": "and the",
+        "count": 7259
+      },
+      {
+        "term": "the film",
+        "count": 6800
+      },
+      {
+        "term": "this movie",
+        "count": 6690
+      },
+      {
+        "term": "to the",
+        "count": 6558
+      },
+      {
+        "term": "it is",
+        "count": 5939
+      },
+      {
+        "term": "this film",
+        "count": 5372
+      },
+      {
+        "term": "this is",
+        "count": 5195
+      },
+      {
+        "term": "the movie",
+        "count": 5088
+      },
+      {
+        "term": "to be",
+        "count": 5061
+      },
+      {
+        "term": "one of",
+        "count": 4808
+      },
+      {
+        "term": "in a",
+        "count": 4643
+      },
+      {
+        "term": "on the",
+        "count": 4580
+      },
+      {
+        "term": "with the",
+        "count": 4176
+      },
+      {
+        "term": "for the",
+        "count": 4052
+      },
+      {
+        "term": "of a",
+        "count": 4024
+      },
+      {
+        "term": "it was",
+        "count": 3975
+      },
+      {
+        "term": "is the",
+        "count": 3785
+      }
+    ],
+    "negative_n1_filtered": [
+      {
+        "term": "movie",
+        "count": 24699
+      },
+      {
+        "term": "film",
+        "count": 18725
+      },
+      {
+        "term": "one",
+        "count": 13019
+      },
+      {
+        "term": "like",
+        "count": 11235
+      },
+      {
+        "term": "even",
+        "count": 7684
+      },
+      {
+        "term": "good",
+        "count": 7393
+      },
+      {
+        "term": "bad",
+        "count": 7367
+      },
+      {
+        "term": "would",
+        "count": 6902
+      },
+      {
+        "term": "really",
+        "count": 6261
+      },
+      {
+        "term": "time",
+        "count": 6193
+      },
+      {
+        "term": "see",
+        "count": 5443
+      },
+      {
+        "term": "story",
+        "count": 5176
+      },
+      {
+        "term": "much",
+        "count": 5073
+      },
+      {
+        "term": "get",
+        "count": 5013
+      },
+      {
+        "term": "people",
+        "count": 4715
+      },
+      {
+        "term": "make",
+        "count": 4714
+      },
+      {
+        "term": "could",
+        "count": 4566
+      },
+      {
+        "term": "made",
+        "count": 4535
+      },
+      {
+        "term": "first",
+        "count": 4303
+      },
+      {
+        "term": "well",
+        "count": 4250
+      }
+    ],
+    "negative_n2_filtered": [
+      {
+        "term": "ever seen",
+        "count": 824
+      },
+      {
+        "term": "special effects",
+        "count": 682
+      },
+      {
+        "term": "low budget",
+        "count": 592
+      },
+      {
+        "term": "looks like",
+        "count": 585
+      },
+      {
+        "term": "year old",
+        "count": 498
+      },
+      {
+        "term": "much better",
+        "count": 494
+      },
+      {
+        "term": "even though",
+        "count": 465
+      },
+      {
+        "term": "look like",
+        "count": 408
+      },
+      {
+        "term": "pretty much",
+        "count": 369
+      },
+      {
+        "term": "worst movie",
+        "count": 352
+      },
+      {
+        "term": "bad movie",
+        "count": 343
+      },
+      {
+        "term": "main character",
+        "count": 328
+      },
+      {
+        "term": "horror movie",
+        "count": 319
+      },
+      {
+        "term": "sci fi",
+        "count": 311
+      },
+      {
+        "term": "bad acting",
+        "count": 309
+      },
+      {
+        "term": "ever made",
+        "count": 301
+      },
+      {
+        "term": "really bad",
+        "count": 295
+      },
+      {
+        "term": "good movie",
+        "count": 291
+      },
+      {
+        "term": "high school",
+        "count": 274
+      },
+      {
+        "term": "whole movie",
+        "count": 269
+      }
+    ],
+    "positive_n1_filtered": [
+      {
+        "term": "film",
+        "count": 20365
+      },
+      {
+        "term": "movie",
+        "count": 18857
+      },
+      {
+        "term": "one",
+        "count": 13492
+      },
+      {
+        "term": "like",
+        "count": 9034
+      },
+      {
+        "term": "good",
+        "count": 7700
+      },
+      {
+        "term": "story",
+        "count": 6714
+      },
+      {
+        "term": "time",
+        "count": 6490
+      },
+      {
+        "term": "great",
+        "count": 6408
+      },
+      {
+        "term": "well",
+        "count": 6404
+      },
+      {
+        "term": "see",
+        "count": 6014
+      },
+      {
+        "term": "also",
+        "count": 5548
+      },
+      {
+        "term": "really",
+        "count": 5472
+      },
+      {
+        "term": "would",
+        "count": 5336
+      },
+      {
+        "term": "even",
+        "count": 4961
+      },
+      {
+        "term": "first",
+        "count": 4753
+      },
+      {
+        "term": "much",
+        "count": 4688
+      },
+      {
+        "term": "people",
+        "count": 4387
+      },
+      {
+        "term": "best",
+        "count": 4315
+      },
+      {
+        "term": "love",
+        "count": 4276
+      },
+      {
+        "term": "get",
+        "count": 4255
+      }
+    ],
+    "positive_n2_filtered": [
+      {
+        "term": "even though",
+        "count": 575
+      },
+      {
+        "term": "first time",
+        "count": 494
+      },
+      {
+        "term": "ever seen",
+        "count": 482
+      },
+      {
+        "term": "new york",
+        "count": 469
+      },
+      {
+        "term": "special effects",
+        "count": 423
+      },
+      {
+        "term": "real life",
+        "count": 381
+      },
+      {
+        "term": "years ago",
+        "count": 380
+      },
+      {
+        "term": "must see",
+        "count": 371
+      },
+      {
+        "term": "year old",
+        "count": 367
+      },
+      {
+        "term": "well done",
+        "count": 366
+      },
+      {
+        "term": "sci fi",
+        "count": 335
+      },
+      {
+        "term": "good movie",
+        "count": 315
+      },
+      {
+        "term": "great movie",
+        "count": 306
+      },
+      {
+        "term": "pretty good",
+        "count": 303
+      },
+      {
+        "term": "years later",
+        "count": 287
+      },
+      {
+        "term": "low budget",
+        "count": 285
+      },
+      {
+        "term": "high school",
+        "count": 269
+      },
+      {
+        "term": "great film",
+        "count": 248
+      },
+      {
+        "term": "long time",
+        "count": 246
+      },
+      {
+        "term": "ever made",
+        "count": 244
+      }
+    ]
+  },
+  "figures": [
+    {
+      "name": "fig_01_class_balance",
+      "file": "fig_01_class_balance.png",
+      "path": "reports/figures/fig_01_class_balance.png",
+      "link": "figures/fig_01_class_balance.png"
+    },
+    {
+      "name": "fig_02_length_words_hist",
+      "file": "fig_02_length_words_hist.png",
+      "path": "reports/figures/fig_02_length_words_hist.png",
+      "link": "figures/fig_02_length_words_hist.png"
+    },
+    {
+      "name": "fig_03_length_chars_hist",
+      "file": "fig_03_length_chars_hist.png",
+      "path": "reports/figures/fig_03_length_chars_hist.png",
+      "link": "figures/fig_03_length_chars_hist.png"
+    },
+    {
+      "name": "fig_04_length_box",
+      "file": "fig_04_length_box.png",
+      "path": "reports/figures/fig_04_length_box.png",
+      "link": "figures/fig_04_length_box.png"
+    },
+    {
+      "name": "fig_05_top_unigrams",
+      "file": "fig_05_top_unigrams.png",
+      "path": "reports/figures/fig_05_top_unigrams.png",
+      "link": "figures/fig_05_top_unigrams.png"
+    },
+    {
+      "name": "fig_06_top_unigrams_filtered",
+      "file": "fig_06_top_unigrams_filtered.png",
+      "path": "reports/figures/fig_06_top_unigrams_filtered.png",
+      "link": "figures/fig_06_top_unigrams_filtered.png"
+    },
+    {
+      "name": "fig_07_top_bigrams",
+      "file": "fig_07_top_bigrams.png",
+      "path": "reports/figures/fig_07_top_bigrams.png",
+      "link": "figures/fig_07_top_bigrams.png"
+    },
+    {
+      "name": "fig_08_top_bigrams_filtered",
+      "file": "fig_08_top_bigrams_filtered.png",
+      "path": "reports/figures/fig_08_top_bigrams_filtered.png",
+      "link": "figures/fig_08_top_bigrams_filtered.png"
+    },
+    {
+      "name": "fig_09_cleaning_effect",
+      "file": "fig_09_cleaning_effect.png",
+      "path": "reports/figures/fig_09_cleaning_effect.png",
+      "link": "figures/fig_09_cleaning_effect.png"
+    },
+    {
+      "name": "fig_10_duplicate_audit",
+      "file": "fig_10_duplicate_audit.png",
+      "path": "reports/figures/fig_10_duplicate_audit.png",
+      "link": "figures/fig_10_duplicate_audit.png"
+    },
+    {
+      "name": "fig_11_rating_distribution",
+      "file": "fig_11_rating_distribution.png",
+      "path": "reports/figures/fig_11_rating_distribution.png",
+      "link": "figures/fig_11_rating_distribution.png"
+    }
+  ],
+  "rating": {
+    "available": true,
+    "status": "computed",
+    "distribution": [
+      {
+        "rating": 1,
+        "label": "negative",
+        "count": 5100
+      },
+      {
+        "rating": 1,
+        "label": "positive",
+        "count": 0
+      },
+      {
+        "rating": 2,
+        "label": "negative",
+        "count": 2284
+      },
+      {
+        "rating": 2,
+        "label": "positive",
+        "count": 0
+      },
+      {
+        "rating": 3,
+        "label": "negative",
+        "count": 2420
+      },
+      {
+        "rating": 3,
+        "label": "positive",
+        "count": 0
+      },
+      {
+        "rating": 4,
+        "label": "negative",
+        "count": 2696
+      },
+      {
+        "rating": 4,
+        "label": "positive",
+        "count": 0
+      },
+      {
+        "rating": 5,
+        "label": "negative",
+        "count": 0
+      },
+      {
+        "rating": 5,
+        "label": "positive",
+        "count": 0
+      },
+      {
+        "rating": 6,
+        "label": "negative",
+        "count": 0
+      },
+      {
+        "rating": 6,
+        "label": "positive",
+        "count": 0
+      },
+      {
+        "rating": 7,
+        "label": "negative",
+        "count": 0
+      },
+      {
+        "rating": 7,
+        "label": "positive",
+        "count": 2496
+      },
+      {
+        "rating": 8,
+        "label": "negative",
+        "count": 0
+      },
+      {
+        "rating": 8,
+        "label": "positive",
+        "count": 3009
+      },
+      {
+        "rating": 9,
+        "label": "negative",
+        "count": 0
+      },
+      {
+        "rating": 9,
+        "label": "positive",
+        "count": 2263
+      },
+      {
+        "rating": 10,
+        "label": "negative",
+        "count": 0
+      },
+      {
+        "rating": 10,
+        "label": "positive",
+        "count": 4732
+      }
+    ]
+  },
+  "training_cache_sha256": "e54424bf0a32cce8a79735b7898331d102a172392b9afd37f0f7e5368f638656",
+  "stopwords_available": true,
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "pandas": "2.2.3",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.5.2",
+    "matplotlib": "3.9.2",
+    "matplotlib_backend": "Agg",
+    "nltk": "3.9.1"
+  },
+  "timings": {
+    "class_balance": 0.015468,
+    "length_distributions": 4.939014,
+    "ngrams": 71.020251,
+    "cleaning_effect": 4.933313,
+    "duplicate_audit": 95.527468,
+    "rating_distribution": 0.079368,
+    "plot_generation": 11.076877,
+    "report_writing": 0.11602
+  },
+  "total_elapsed_seconds": 187.707941,
+  "timing_semantics": "Stage timings are wall-clock seconds (time.perf_counter); report_writing measures report-content construction plus the report file write. total_elapsed_seconds is the EDA orchestrator elapsed time: it begins inside run_eda_analysis (after the CLI has loaded the training cache/DataFrame and any rating metadata), includes all analysis stages and construction of report sections 1-7, and is captured immediately before the final performance section is constructed and the findings report file is written — the performance-section formatting, the report file write and this JSON file's own write/serialization are excluded. The report_writing timer spans report-content construction plus the final Markdown write, so its measured window OVERLAPS the total; stage timings and the total are not independent sequential durations and must not be added together. The Markdown report's performance section reports the same measurements (timings['duplicate_audit'] and total_elapsed_seconds) with the same boundary. The returned summary and the JSON on disk are identical.",
+  "configuration": {
+    "eda_figure_dpi": 150,
+    "eda_top_k_terms": 20,
+    "class_colors": {
+      "negative": "#4C72B0",
+      "positive": "#DD8452"
+    },
+    "duplicate_shingle_size": 5,
+    "duplicate_minhash_permutations": 128,
+    "duplicate_lsh_bands": 16,
+    "duplicate_lsh_rows_per_band": 8,
+    "duplicate_jaccard_threshold": 0.8,
+    "duplicate_hash_seed": 42
+  }
+}
