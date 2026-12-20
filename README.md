@@ -85,3 +85,5 @@ This produces a local model with its own metadata. The evaluated model's fingerp
 The binary classifier has no neutral label. Local word weights can mislead when a reviewer quotes someone else, uses sarcasm or enjoys a film about a grim subject. LIME approximates one prediction and cannot establish how a reader understood the review.
 
 [Cold-load measurements](reports/app_performance.json) put verified model loading at about 6.1 seconds before accounting for imports, above the five-second target. Subsequent requests reuse the cached model.
+
+[View this project in Harshit Upadhyay’s portfolio](https://harshit-2118.github.io/#reviewsense-imdb)
